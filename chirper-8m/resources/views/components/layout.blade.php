@@ -14,15 +14,34 @@
 </head>
 
 <body class="min-h-screen flex flex-col bg-base-200 font-sans">
-    <nav class="navbar bg-base-100">
-        <div class="navbar-start">
-            <a href="/" class="btn btn-ghost text-xl">🐦 Chirps8M</a>
+   <header class="bg-purple-600 text-white p-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">8M-Chirper</h1>
+            
+            <div class="flex items-center gap-4">
+                @auth
+                    <!-- Usuario autenticado -->
+                    <span class="text-sm">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="/logout" class="inline">
+                        @csrf
+                        <button type="submit">Cerrar Sesión</button>
+                    </form>
+                @else
+                    <!-- Usuario invitado -->
+                    <a href="/login">Iniciar Sesión</a>
+                    <a href="/registro">Registrarse</a>
+                @endauth
+            </div>
         </div>
-        <div class="navbar-end gap-2">
-            <a href="#" class="btn btn-ghost btn-sm">Inicia sesión</a>
-            <a href="#" class="btn btn-primary btn-sm">Registrate</a>
+    </header>
+
+    @if (session('success'))
+    <div class="toast toast-top toast-center">
+        <div class="alert alert-success animate-fade-out">
+            <span>{{ session('success') }}</span>
         </div>
-    </nav>
+    </div>
+    @endif
 
     <main class="flex-1 container mx-auto px-4 py-8">
        {{ $slot }}
@@ -30,7 +49,7 @@
 
     <footer class="footer footer-center p-5 bg-base-300 text-base-content text-xs">
         <div>
-            <p>© 2025 Chirps8M - Creado con Laravel</p>
+            <p>© 2026 Chirps8M - Creado con Laravel por Laura Infantes Corrales</p>
         </div>
     </footer>
 </body>
